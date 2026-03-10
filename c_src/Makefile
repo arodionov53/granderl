@@ -19,7 +19,19 @@ endif
 
 CC = gcc
 
-GEN_CFLAGS = -finline-functions -mavx2 -fPIC \
+# Architecture-specific flags
+UNAME_M := $(shell uname -m)
+ifeq ($(UNAME_M), x86_64)
+	ARCH_CFLAGS = -mavx2
+endif
+ifeq ($(UNAME_M), arm64)
+	ARCH_CFLAGS = -mcpu=native
+endif
+ifeq ($(UNAME_M), aarch64)
+	ARCH_CFLAGS = -mcpu=native
+endif
+
+GEN_CFLAGS = -finline-functions $(ARCH_CFLAGS) -fPIC \
 						 -std=gnu99 -Wall -Wextra -Wno-missing-field-initializers
 
 UNAME_SYS := $(shell uname -s)
